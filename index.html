@@ -3,342 +3,482 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AcentePro — Sigorta Acenteleri İçin Kurumsal Bulut Operasyon Platformu</title>
-  <meta name="description" content="Çoklu WhatsApp hatları, otomatik 07.00 trafik yenileme hatırlatmaları, ruhsat/poliçe/dekont okuma, tahsilat mutabakatı, müşteri portalı ve gün sonu raporları tek bulut panelde. Kurulumsuz, şeffaf ve ekonomik.">
-  <meta name="theme-color" content="#0B1B34">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1B34'/%3E%3Cpath d='M9 22.5L14.8 9.5H17.3L23 22.5H19.9L18.7 19.6H13.3L12.1 22.5H9ZM14.2 17.2H17.8L16 12.7L14.2 17.2Z' fill='%23FFFFFF'/%3E%3Crect x='21.5' y='7.5' width='4' height='4' rx='1' fill='%233B82F6'/%3E%3C/svg%3E">
+  <title>AcentePro — Sigorta acentenizin tüm günü tek bulut panelde</title>
+  <meta name="description" content="Çoklu WhatsApp hatları, otomatik kademeli yenilemeler, ruhsat QR ve dekont okuma, tek tık karşılaştırmalı teklif kartı, çapraz satış radarı ve gün sonu raporu. Windows kurulumu yok, ayda ₺790'dan başlayan şeffaf fiyatla.">
+  <meta name="theme-color" content="#FCFBF8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230039A6'/%3E%3Cpath d='M7.5 13L9.5 6.5L14 10H18L22.5 6.5L24.5 13V19.5C24.5 23 20.8 25.5 16 25.5C11.2 25.5 7.5 23 7.5 19.5V13Z' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='12.8' cy='16.5' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='19.2' cy='16.5' r='1.5' fill='%23FFFFFF'/%3E%3Ccircle cx='16' cy='21.5' r='1.5' fill='%23E8B465'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Mona+Sans:wght@400;500;600&family=Reddit+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
 
+  <!-- Live Scroll-Drawn Brass & Cobalt Silk Ribbon Canvas -->
+  <canvas id="silk-ribbon-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Sunlit Header -->
   <header class="site-header" id="ust">
     <div class="container header-inner">
       <a class="brand" href="#ust" aria-label="AcentePro ana sayfa">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="7" fill="#0B1B34"/>
-          <path d="M9 22.5L14.8 9.5H17.3L23 22.5H19.9L18.7 19.6H13.3L12.1 22.5H9ZM14.2 17.2H17.8L16 12.7L14.2 17.2Z" fill="#FFFFFF"/>
-          <rect x="21.5" y="7.5" width="4" height="4" rx="1" fill="#3B82F6"/>
-        </svg>
-        <span class="brand-text">AcentePro</span>
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 10L6.5 4.5L10.5 7.5H13.5L17.5 4.5L19 10V15.5C19 18.5 16 20.5 12 20.5C8 20.5 5 18.5 5 15.5V10Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="13" r="1.25" fill="#FFFFFF"/>
+            <circle cx="14.5" cy="13" r="1.25" fill="#FFFFFF"/>
+            <circle cx="12" cy="16.8" r="1.35" fill="#E8B465"/>
+          </svg>
+        </span>
+        <span class="brand-name">AcentePro</span>
       </a>
 
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="#moduller">Modüller</a>
-        <a href="#gun-akisi">İş Akışı</a>
+        <a href="#gun-akisi">Acentede Bir Gün</a>
+        <a href="#ozellikler">Özellikler</a>
         <a href="#karsilastirma">Karşılaştırma</a>
         <a href="#fiyatlandirma">Fiyatlandırma</a>
         <a href="#sss">SSS</a>
       </nav>
 
       <div class="header-actions">
-        <button class="btn btn-ghost" type="button" data-open-modal="demo">Demo planla</button>
-        <button class="btn btn-primary" type="button" data-open-modal="trial">14 gün ücretsiz dene</button>
+        <button class="btn btn-ghost" type="button" data-open-modal="demo">Demo iste</button>
+        <button class="btn btn-primary" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
       </div>
 
       <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu">
-        <span></span>
-        <span></span>
+        <span></span><span></span>
       </button>
     </div>
 
     <div class="mobile-menu" id="mobil-menu" hidden>
       <div class="container mobile-menu-inner">
-        <a href="#moduller">Modüller</a>
-        <a href="#gun-akisi">İş Akışı</a>
+        <a href="#gun-akisi">Acentede Bir Gün</a>
+        <a href="#ozellikler">Özellikler</a>
         <a href="#karsilastirma">Karşılaştırma</a>
         <a href="#fiyatlandirma">Fiyatlandırma</a>
         <a href="#sss">Sık sorulan sorular</a>
         <div class="mobile-menu-cta">
-          <button class="btn btn-secondary" type="button" data-open-modal="demo">Demo planla</button>
-          <button class="btn btn-primary" type="button" data-open-modal="trial">14 gün ücretsiz dene</button>
+          <button class="btn btn-secondary" type="button" data-open-modal="demo">Demo iste</button>
+          <button class="btn btn-primary" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
         </div>
       </div>
     </div>
   </header>
 
   <main id="icerik">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Kurulumsuz bulut sürümü yayında — 5 dakikada acentenizi açın</span>
-          </div>
-          <h1>Sigorta acentenizin tüm operasyonu tek kurumsal panelde</h1>
-          <p class="hero-lead">
-            Çoklu WhatsApp hatlarınızı birleştirin, trafik yenilemelerini sabah 07.00'de otomatik hatırlatın, ruhsat ve poliçe PDF'lerini saniyeler içinde okuyun, dekont ve tahsilatı tek listeden yönetin. Windows kurulumu yok, gizli fiyat yok.
-          </p>
-          <div class="hero-cta">
-            <button class="btn btn-primary btn-lg" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
-            <a class="btn btn-secondary btn-lg" href="#moduller">Canlı paneli incele</a>
-          </div>
-          <dl class="hero-facts">
-            <div>
-              <dt>Platform</dt>
-              <dd>Web, Mac, Windows &amp; Mobil</dd>
-            </div>
-            <div>
-              <dt>Başlangıç fiyatı</dt>
-              <dd class="num">₺790 / ay</dd>
-            </div>
-            <div>
-              <dt>Veri güvenliği</dt>
-              <dd>KVKK uyumlu izole veritabanı</dd>
-            </div>
-          </dl>
-        </div>
 
-        <!-- LIVE INTERACTIVE HERO CONSOLE -->
-        <div class="hero-console" aria-label="AcentePro canlı operasyon önizlemesi">
-          <div class="console-chrome">
-            <div class="chrome-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+    <!-- 1. HERO + LIVING STUDIO CAT + FULL-WIDTH 3-PANE CLOUD WORKSPACE -->
+    <section class="hero" data-cat-section="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Kurulumsuz bulut sürümü yayında</span>
+              <span class="pill-sep" aria-hidden="true">·</span>
+              <span class="mono">₺790 / ay</span>
             </div>
-            <div class="chrome-url">app.acentepro.com.tr / sohbetler</div>
-            <div class="chrome-badge">2 WhatsApp hattı bağlı</div>
+
+            <h1>Sigorta acentenizin tüm günü tek bulut panelde</h1>
+
+            <p class="hero-lead">
+              Çoklu WhatsApp hatları, kademeli otomatik yenilemeler, ruhsat QR ve dekont okuma, tek tık karşılaştırmalı teklif kartı ve gün sonu raporu. Windows kurulumu yok, 5 dakikada tarayıcıdan başlayın.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
+              <a class="btn btn-secondary btn-lg" href="#canli-panel">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M10.2 8.8L15.4 12L10.2 15.2V8.8Z" fill="currentColor"/>
+                </svg>
+                <span>Canlı paneli dene</span>
+              </a>
+            </div>
+
+            <div class="hero-trust-row">
+              <span><strong>5 dk</strong> kurulumsuz başlangıç</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong>Mac, Windows &amp; Mobil</strong> tek abonelik</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong>KVKK</strong> izole veritabanı</span>
+            </div>
           </div>
 
-          <div class="console-body">
-            <aside class="console-threads" aria-label="Gelen sohbet listesi">
-              <div class="threads-head">
-                <strong>Sohbetler</strong>
-                <span class="pill-count num">4</span>
+          <!-- Living Hero Cat Mascot Stage (Interactive Parallax + Breathing + Pettable) -->
+          <div class="hero-mascot-wrap thread-anchor" data-anchor="hero">
+            <div class="cat-stage" id="hero-cat-stage" role="button" tabindex="0" aria-label="AcentePro maskotu Pati ile etkileşime geç">
+              <div class="cat-halo" aria-hidden="true"></div>
+              <div class="cat-photo-frame">
+                <img
+                  src="assets/cat_hero.webp"
+                  width="960"
+                  height="960"
+                  alt="AcentePro maskotu Pati: poliçe kartının yanında nöbet tutan sakin British Shorthair kedi"
+                  class="cat-hero-img"
+                >
+                <!-- Interactive Brass Bell Glint Overlay -->
+                <span class="collar-glint" aria-hidden="true"></span>
               </div>
-              <button class="thread-item is-active" type="button" data-hero-thread="0">
-                <div class="thread-top">
-                  <span class="thread-name">Ahmet Yılmaz</span>
-                  <span class="thread-time num">10:24</span>
+
+              <!-- Live Frosted Telemetry Card floating right by the cat's glass card -->
+              <div class="cat-live-card" id="cat-live-card" aria-live="polite">
+                <div class="cat-live-top">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span id="cat-ticker-title">Sabah 07.00 yenilemeleri hazır</span>
                 </div>
-                <span class="thread-sub">Ruhsat fotoğrafı gönderdi</span>
-                <div class="thread-tags">
-                  <span class="tag tag-line">Merkez Hattı</span>
-                  <span class="tag tag-blue">Ruhsat okundu</span>
+                <div class="cat-live-bottom">
+                  <span id="cat-ticker-sub">Trafik &amp; Kasko hatırlatmaları</span>
+                  <strong class="mono" id="cat-ticker-metric">18/18</strong>
                 </div>
-              </button>
-              <button class="thread-item" type="button" data-hero-thread="1">
-                <div class="thread-top">
-                  <span class="thread-name">Demirtaş Lojistik</span>
-                  <span class="thread-time num">10:18</span>
+              </div>
+
+              <span class="cat-pet-hint" id="cat-pet-hint">Pati'ye dokun</span>
+              <div class="purr-burst" id="purr-burst" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH ELEVATED 3-PANE CLOUD WORKSPACE (LIVE INTERACTIVE) -->
+        <div class="workspace-frame thread-anchor" id="canli-panel" data-anchor="workspace">
+          <div class="workspace-chrome">
+            <div class="chrome-left">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono chrome-url" id="ws-url">panel.acentepro.app / merkez-sube / sohbetler</span>
+            </div>
+            <div class="chrome-right">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="mono">Merkez &amp; Kasko hatları bağlı</span>
+              <span class="kbd-hint mono" title="Hızlı arama">⌘K</span>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- Left Navigation Rail -->
+            <aside class="ws-rail" aria-label="Çalışma alanı modülleri">
+              <div class="ws-rail-group">
+                <span class="ws-section-label">Çalışma Alanı</span>
+                <button class="ws-nav-item is-active" type="button" data-ws-view="sohbetler">
+                  <span class="ws-nav-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5v-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    Sohbetler
+                  </span>
+                  <span class="ws-badge mono">3</span>
+                </button>
+                <button class="ws-nav-item" type="button" data-ws-view="yenilemeler">
+                  <span class="ws-nav-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Yenilemeler
+                  </span>
+                  <span class="ws-badge is-subtle mono">18</span>
+                </button>
+                <button class="ws-nav-item" type="button" data-ws-view="policeler">
+                  <span class="ws-nav-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    Poliçeler
+                  </span>
+                </button>
+                <button class="ws-nav-item" type="button" data-ws-view="tahsilat">
+                  <span class="ws-nav-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    Tahsilat
+                  </span>
+                  <span class="ws-badge is-warn mono">2</span>
+                </button>
+                <button class="ws-nav-item" type="button" data-ws-view="raporlar">
+                  <span class="ws-nav-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    Raporlar
+                  </span>
+                </button>
+              </div>
+
+              <div class="ws-rail-lines">
+                <span class="ws-section-label">Bağlı Hatlar</span>
+                <div class="line-pill is-selected">
+                  <span class="line-left"><span class="live-dot"></span>Merkez Hattı</span>
+                  <span class="mono">12</span>
                 </div>
-                <span class="thread-sub">Dekont: 11.840 TL gönderildi</span>
-                <div class="thread-tags">
-                  <span class="tag tag-line">Kasko Hattı</span>
-                  <span class="tag tag-green">Ödendi</span>
+                <div class="line-pill">
+                  <span class="line-left"><span class="live-dot"></span>Kasko Hattı</span>
+                  <span class="mono">6</span>
                 </div>
-              </button>
-              <button class="thread-item" type="button" data-hero-thread="2">
-                <div class="thread-top">
-                  <span class="thread-name">Selin Karaca</span>
-                  <span class="thread-time num">09:12</span>
-                </div>
-                <span class="thread-sub">Olur, yenileyelim lütfen</span>
-                <div class="thread-tags">
-                  <span class="tag tag-line">Merkez Hattı</span>
-                  <span class="tag tag-amber">07.00 Yenileme</span>
-                </div>
-              </button>
+              </div>
             </aside>
 
-            <div class="console-chat" id="hero-chat-view">
-              <!-- Populated & updated interactively by app.js -->
+            <!-- Dynamic Center Pane -->
+            <div class="ws-center" id="ws-center" aria-live="polite"></div>
+
+            <!-- Dynamic Right Inspector Pane -->
+            <aside class="ws-inspector" id="ws-inspector" aria-label="Bağlamsal denetçi"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE DAYLIGHT-TO-DUSK "ACENTEDE BİR GÜN" THEATER -->
+    <section class="day-theater" id="gun-akisi" data-hour="0700" data-cat-section="day">
+      <div class="container">
+        <div class="day-head">
+          <div class="section-intro">
+            <h2>Acentede bir gün nasıl akar?</h2>
+            <p>Sabah ilk kahvenizden akşam ofis kapanışına kadar saat saat tüm otomasyonu canlı izleyin. Bir saate tıklayın veya günü oynatın.</p>
+          </div>
+          <div class="day-controls">
+            <button class="btn btn-secondary" type="button" id="day-play-btn" aria-pressed="false">
+              <span id="day-play-icon">▶</span>
+              <span id="day-play-label">Günü oynat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hour Scrubber Rail -->
+        <div class="hour-rail" role="tablist" aria-label="Günün saatleri">
+          <button class="hour-tab is-active" role="tab" aria-selected="true" data-hour-step="0">
+            <span class="mono hour-clock">07.00</span>
+            <span class="hour-name">Kademeli yenileme</span>
+          </button>
+          <button class="hour-tab" role="tab" aria-selected="false" data-hour-step="1">
+            <span class="mono hour-clock">10.20</span>
+            <span class="hour-name">Temsilci atama</span>
+          </button>
+          <button class="hour-tab" role="tab" aria-selected="false" data-hour-step="2">
+            <span class="mono hour-clock">10.24</span>
+            <span class="hour-name">Ruhsat &amp; ses özeti</span>
+          </button>
+          <button class="hour-tab" role="tab" aria-selected="false" data-hour-step="3">
+            <span class="mono hour-clock">14.30</span>
+            <span class="hour-name">Dekont eşleşme</span>
+          </button>
+          <button class="hour-tab" role="tab" aria-selected="false" data-hour-step="4">
+            <span class="mono hour-clock">18.30</span>
+            <span class="hour-name">Gün sonu raporu</span>
+          </button>
+          <button class="hour-tab" role="tab" aria-selected="false" data-hour-step="5">
+            <span class="mono hour-clock">21.15</span>
+            <span class="hour-name">Mobil takip</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Ambient Daylight Stage -->
+        <div class="day-stage thread-anchor" id="day-stage" data-anchor="day">
+          <div class="day-ambient-glow" aria-hidden="true"></div>
+          <div class="day-stage-grid">
+            <div class="day-story">
+              <div class="day-time-badge">
+                <span class="mono" id="day-active-clock">07.00</span>
+                <span id="day-active-ambient">Sabah gün doğumu</span>
+              </div>
+              <h3 id="day-active-title">Otomatik kademeli yenileme mesajları</h3>
+              <p id="day-active-desc">15 gün, 5 gün ve son gün hatırlatmaları müşterilere aracının plakası, markası ve acente adınızla zamanında gider. Yenilenmiş poliçeler otomatik atlanır.</p>
+
+              <!-- Studio Cat Companion Card inside Day Stage -->
+              <div class="day-cat-strip">
+                <div class="day-cat-thumb">
+                  <img id="day-cat-img" src="assets/cat_workflow.webp" width="960" height="716" alt="AcentePro kedisi dosyaları kontrol ediyor">
+                </div>
+                <div class="day-cat-note">
+                  <strong id="day-cat-say">Pati nöbette</strong>
+                  <span id="day-cat-detail">18 poliçe hatırlatması 07.00'de eksiksiz iletildi.</span>
+                </div>
+              </div>
             </div>
 
-            <aside class="console-inspector" id="hero-inspector-view" aria-label="Müşteri poliçe paneli">
-              <!-- Populated & updated interactively by app.js -->
-            </aside>
+            <!-- 3D-Elevated Hardware Device Preview -->
+            <div class="day-device-wrap" id="day-device-view">
+              <!-- Populated dynamically per hour by app.js -->
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INSTITUTIONAL METRICS STRIP -->
-    <section class="metrics-band" aria-label="Operasyonel kazanımlar">
-      <div class="container metrics-grid">
-        <div class="metric-cell">
-          <strong class="num">5 dk</strong>
-          <span>Tarayıcıdan hesap açılışı ve WhatsApp hat bağlantısı</span>
-        </div>
-        <div class="metric-cell">
-          <strong class="num">%94</strong>
-          <span>Ruhsat QR, poliçe PDF ve dekont okuma ile azalan manuel veri girişi</span>
-        </div>
-        <div class="metric-cell">
-          <strong class="num">07.00</strong>
-          <span>Vadesi dolan trafik poliçeleri için her sabah kişiye özel hatırlatma</span>
-        </div>
-        <div class="metric-cell">
-          <strong class="num">%100</strong>
-          <span>Bulut altyapı — bilgisayar değişse de oturum ve arşiv kaybolmaz</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORKDAY SEQUENCE -->
-    <section class="section" id="gun-akisi">
+    <!-- 3. VARIED EDITORIAL BENTO — 5 STANDOUT CAPABILITIES (ALL INTERACTIVE) -->
+    <section class="section" id="ozellikler" data-cat-section="features">
       <div class="container">
-        <div class="section-head">
-          <h2>Acentenizin bir iş günü baştan sona otomatik akar</h2>
-          <p>Excel listeleri, telefon galerisinde kaybolan dekontlar ve unutulan vadeler yerine her saat diliminin tanımlı bir otomasyonu vardır.</p>
+        <div class="section-intro">
+          <h2>Her gün kullanılan beş fark yaratan yetenek</h2>
+          <p>Yalnızca kayıt tutan klasik programlar değil: ekibinize satış kazandıran teklif kartı, sesli mesaj özeti, mükerrer dekont kalkanı ve çapraz satış radarı tek veri modelinde.</p>
         </div>
 
-        <ol class="timeline">
-          <li class="timeline-step">
-            <span class="timeline-time num">07:00</span>
-            <h3>Otomatik yenileme mesajları</h3>
-            <p>Son gününe gelen trafik poliçeleri için aracın plakası ve modeliyle kişiselleştirilmiş WhatsApp hatırlatması gider. Yenilenmiş araçlar otomatik atlanır.</p>
-          </li>
-          <li class="timeline-step">
-            <span class="timeline-time num">09:30</span>
-            <h3>Çevrimiçi temsilciye atama</h3>
-            <p>Mesaj yanıtlayan müşteri o an aktif temsilciye otomatik düşer. Aynı hattan tüm ekip kendi adıyla yazışır, aktarmalar kayıt altına alınır.</p>
-          </li>
-          <li class="timeline-step">
-            <span class="timeline-time num">11:15</span>
-            <h3>Saniyeler içinde belge okuma</h3>
-            <p>Sohbete gelen ruhsat fotoğrafının karekodu okunur, tek tıkla kayda geçer. Kesilen poliçenin PDF'i bırakıldığında tüm alanlar otomatik dolar.</p>
-          </li>
-          <li class="timeline-step">
-            <span class="timeline-time num">14:40</span>
-            <h3>Dekont ve tahsilat eşleşmesi</h3>
-            <p>Müşterinin attığı banka dekontu okunup poliçesiyle eşleşir. Aynı dekont ikinci kez gelirse sistem uyarır; gün sonunda banka dökümüyle karşılaştırılır.</p>
-          </li>
-          <li class="timeline-step">
-            <span class="timeline-time num">18:30</span>
-            <h3>Gün sonu yönetici raporu</h3>
-            <p>Toplam kesilen poliçe, temsilci bazlı üretim, iptaller ve sorunlu dekont özeti belirlediğiniz saatte şirket WhatsApp grubuna otomatik düşer.</p>
-          </li>
-        </ol>
+        <!-- Bento Row 1: 7 + 5 -->
+        <div class="bento-row bento-7-5 thread-anchor" data-anchor="bento1">
+          <!-- Block 1: Tek Tık Karşılaştırmalı Teklif Kartı (Interactive Builder!) -->
+          <article class="bento-card">
+            <div class="bento-head">
+              <div>
+                <h3>Tek tık karşılaştırmalı teklif kartı</h3>
+                <p>3–5 sigorta şirketinin teklifini acente logonuzla tek şık görselde WhatsApp'a gönderin; müşteriniz ekran görüntüsü karmaşası yaşamadan hızla onay versin.</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Poliçe branşı seç">
+                <button type="button" class="seg-btn is-active" data-quote-branch="kasko">Kasko</button>
+                <button type="button" class="seg-btn" data-quote-branch="trafik">Trafik</button>
+              </div>
+            </div>
+
+            <div class="quote-card-preview" id="quote-card-preview">
+              <!-- Rendered interactively by app.js -->
+            </div>
+
+            <div class="bento-foot">
+              <span class="foot-hint">Bir satıra tıklayarak önerilen teklifi değiştirin</span>
+              <button class="btn btn-primary btn-sm" type="button" id="copy-quote-btn">WhatsApp kartını kopyala</button>
+            </div>
+          </article>
+
+          <!-- Block 2: Akıllı Belge, Sesli Mesaj & Mükerrer Dekont Koruması -->
+          <article class="bento-card">
+            <div class="bento-head">
+              <div>
+                <h3>Akıllı belge, ses özeti ve dekont kalkanı</h3>
+                <p>Ruhsat QR, poliçe PDF, uzun sesli mesajlar ve banka dekontları saniyede işlenir; aynı dekont ikinci kez gelirse anında yakalanır.</p>
+              </div>
+            </div>
+
+            <div class="doc-shield-box">
+              <div class="voice-note-chip">
+                <span class="voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                <div>
+                  <strong class="mono">Sesli mesaj (0:47) → Tek satır özet</strong>
+                  <p>"34 AC 4820 Golf'ün ön camı çatladı, kasko anlaşmalı servis randevusu istiyor."</p>
+                </div>
+              </div>
+
+              <div class="dup-alert" id="dup-alert-box">
+                <div class="dup-alert-head">
+                  <strong>Mükerrer dekont koruması aktif</strong>
+                  <span class="mono tag-warn">Yakalandı</span>
+                </div>
+                <p class="mono" id="dup-alert-text">Ref #TR48-9921 daha önce 11.840 ₺ ile 14.12'de eşleşti.</p>
+                <button class="btn btn-secondary btn-sm" type="button" id="sim-dup-btn">Yeni dekont eşleşmesi test et</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: 5 + 7 -->
+        <div class="bento-row bento-5-7 thread-anchor" data-anchor="bento2">
+          <!-- Block 3: Çapraz Satış Radarı (Interactive Filter!) -->
+          <article class="bento-card">
+            <div class="bento-head">
+              <div>
+                <h3>Çapraz satış radarı</h3>
+                <p>Portföyünüzdeki eksik teminatları otomatik tarar; tek ek poliçe yıllık yazılım maliyetini fazlasıyla çıkarır.</p>
+              </div>
+            </div>
+
+            <div class="radar-tabs" role="group" aria-label="Eksik poliçe filtresi">
+              <button class="radar-pill is-active" type="button" data-radar="kasko">Kasko eksik <strong class="mono">38</strong></button>
+              <button class="radar-pill" type="button" data-radar="dask">DASK eksik <strong class="mono">64</strong></button>
+              <button class="radar-pill" type="button" data-radar="imm">İMM fırsatı <strong class="mono">29</strong></button>
+            </div>
+
+            <div class="radar-list" id="radar-list">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </article>
+
+          <!-- Block 4: Markalı Müşteri Portalı + Çoklu Hat Özeti -->
+          <article class="bento-card bento-portal-card">
+            <div class="bento-head">
+              <div>
+                <h3>Markalı müşteri portalı</h3>
+                <p>Müşteriniz uygulama kurmadan kendi telefon tarayıcısından sizin acente logonuzla poliçe PDF'ini ve makbuzunu indirir, tek dokunuşla yenileme ister.</p>
+              </div>
+              <span class="mono portal-domain">acenteadiniz.acentepro.app</span>
+            </div>
+
+            <div class="portal-showcase">
+              <div class="portal-phone">
+                <div class="phone-bar">
+                  <strong>Kaya Sigorta Portal</strong>
+                  <span class="mono">8 aktif</span>
+                </div>
+                <p class="phone-greet">Merhaba Derya Hanım, araçlarınızın güncel durumu:</p>
+                <button class="phone-vehicle is-active" type="button" data-portal-car="0">
+                  <div class="pv-top">
+                    <strong class="mono">34 DR 884 · Volvo XC40</strong>
+                    <span class="mono pv-days is-warn">18 gün</span>
+                  </div>
+                  <div class="pv-track"><div class="pv-fill is-warn" style="width:18%"></div></div>
+                  <span class="pv-meta">Genişletilmiş Kasko · Allianz</span>
+                </button>
+                <button class="phone-vehicle" type="button" data-portal-car="1">
+                  <div class="pv-top">
+                    <strong class="mono">34 DR 102 · Renault Clio</strong>
+                    <span class="mono pv-days is-ok">214 gün</span>
+                  </div>
+                  <div class="pv-track"><div class="pv-fill is-ok" style="width:74%"></div></div>
+                  <span class="pv-meta">Zorunlu Trafik · Axa Sigorta</span>
+                </button>
+              </div>
+
+              <div class="portal-side-detail" id="portal-side-detail">
+                <!-- Updated on click by app.js -->
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE MODULE EXPLORER -->
-    <section class="section section-tinted" id="moduller">
+    <!-- 4. OBJECTIVE COMPARISON MATRIX -->
+    <section class="section section-warm" id="karsilastirma" data-cat-section="compare">
       <div class="container">
-        <div class="section-head">
-          <h2>Tek abonelikte sekiz tam operasyon modülü</h2>
-          <p>Aşağıdaki menüden herhangi bir modülü seçin ve AcentePro'nun gerçek iş akışını etkileşimli olarak deneyin.</p>
+        <div class="section-intro">
+          <h2>Excel düzeni ve eski masaüstü yazılımlarla net fark</h2>
+          <p>İmzasız Windows kurulum dosyaları, gizli fiyat görüşmeleri ve 2027 bekleme listeleri yerine bugün tarayıcıdan çalışan eksiksiz bulut platform.</p>
         </div>
 
-        <div class="workspace-shell">
-          <div class="workspace-rail" role="tablist" aria-label="AcentePro modülleri">
-            <button class="rail-tab is-active" role="tab" aria-selected="true" data-module="sohbet">
-              <span class="rail-title">Müşteri Sohbetleri</span>
-              <span class="rail-desc">Çoklu WhatsApp hattı, atama, etiketler ve kaçan teklif takibi</span>
-            </button>
-            <button class="rail-tab" role="tab" aria-selected="false" data-module="yenileme">
-              <span class="rail-title">Yenileme Takvimi</span>
-              <span class="rail-desc">30 günlük vade grafiği ve sabah 07.00 otomatik hatırlatma</span>
-            </button>
-            <button class="rail-tab" role="tab" aria-selected="false" data-module="belge">
-              <span class="rail-title">Akıllı Belge Okuma</span>
-              <span class="rail-desc">Ruhsat QR, poliçe PDF, banka dekontu ve satış sözleşmesi</span>
-            </button>
-            <button class="rail-tab" role="tab" aria-selected="false" data-module="tahsilat">
-              <span class="rail-title">Dekont, Tahsilat &amp; Cari</span>
-              <span class="rail-desc">Alacak yaşlandırma, banka dökümü mutabakatı ve kart kontrol</span>
-            </button>
-            <button class="rail-tab" role="tab" aria-selected="false" data-module="iptal">
-              <span class="rail-title">Satış Sözleşmesi &amp; İptal</span>
-              <span class="rail-desc">Otomatik sözleşme algılama, kampanya ve kuruşuna iade hesabı</span>
-            </button>
-            <button class="rail-tab" role="tab" aria-selected="false" data-module="rapor">
-              <span class="rail-title">Raporlar &amp; Müşteri Portalı</span>
-              <span class="rail-desc">Gün sonu WhatsApp özeti, Excel muhasebe ve markalı portal</span>
-            </button>
-          </div>
-
-          <div class="workspace-stage" id="module-stage" role="tabpanel" aria-live="polite">
-            <!-- Dynamically rendered by app.js -->
-          </div>
-        </div>
-
-        <!-- Secondary sub-modules concise index -->
-        <div class="subfeatures-bar">
-          <div class="subfeature-item">
-            <strong>Kaçan Teklifler Listesi</strong>
-            <p>Fiyat verilip kesilmeyen işleri nedenleriyle kaydedin, ay sonu kayıp analizi çıkarın.</p>
-          </div>
-          <div class="subfeature-item">
-            <strong>Ortak Ekip Notları</strong>
-            <p>Gün içi takip edilecek kritik işleri masaüstü yapışkan notları yerine ortak panoda tutun.</p>
-          </div>
-          <div class="subfeature-item">
-            <strong>Kampanya &amp; İade Motoru</strong>
-            <p>Yüzde veya tutar indirimi tanımlayın; poliçe iptalinde iade tutarı kuruşuna kadar hesaplansın.</p>
-          </div>
-          <div class="subfeature-item">
-            <strong>Rol Bazlı Yetkilendirme</strong>
-            <p>Personel, Muhasebe, Müdür ve Yönetici rolleriyle kimin neyi göreceğini net biçimde ayırın.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPARISON TABLE -->
-    <section class="section" id="karsilastirma">
-      <div class="container">
-        <div class="section-head">
-          <h2>Neden masaüstü yazılımlar yerine bulut tabanlı AcentePro?</h2>
-          <p>Geleneksel Excel düzeni ve yalnızca Windows'ta çalışan kapalı acente programlarıyla objektif karşılaştırma.</p>
-        </div>
-
-        <div class="table-wrap">
+        <div class="compare-wrap">
           <table class="compare-table">
             <thead>
               <tr>
                 <th scope="col">Kriter</th>
                 <th scope="col">Excel &amp; Kişisel Telefonlar</th>
-                <th scope="col">Klasik Masaüstü Acente Programları</th>
-                <th scope="col" class="col-featured">AcentePro Bulut</th>
+                <th scope="col">Klasik Windows Programları</th>
+                <th scope="col" class="col-acentepro">AcentePro Bulut</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Kurulum &amp; Cihaz Desteği</th>
-                <td>Kurulum yok, veriler dağınık</td>
-                <td>Yalnızca Windows .exe, her PC'ye manuel kurulum</td>
-                <td class="col-featured"><strong>%100 Web &amp; Mobil</strong> — Mac, Windows, tablet</td>
+                <th scope="row">Kurulum &amp; Cihaz</th>
+                <td>Kurulum yok, dosyalar dağınık</td>
+                <td>Yalnızca Windows .exe, her PC'ye tek tek kurulum</td>
+                <td class="col-acentepro"><strong>%100 Bulut</strong> — Mac, Windows, tablet &amp; telefon</td>
               </tr>
               <tr>
                 <th scope="row">Başlangıç Süresi</th>
-                <td>Anında, ancak manuel</td>
-                <td>Satış görüşmesi ve kurulum sırası bekleme</td>
-                <td class="col-featured"><strong>5 dakikada kendi başına kurulum</strong></td>
+                <td>Anında, tamamen manuel</td>
+                <td>Kurulum sırası ve satış görüşmesi bekleme</td>
+                <td class="col-acentepro"><strong>5 dakikada kendi başına kurulum</strong> + Excel içe aktarım</td>
               </tr>
               <tr>
-                <th scope="row">Fiyat Şeffaflığı</th>
-                <td>Zaman ve yenileme kaybı maliyeti</td>
-                <td>Gizli kurumsal teklif, yüksek lisans bedeli</td>
-                <td class="col-featured"><strong>Açık abonelik — ₺790/ay'dan başlayan fiyat</strong></td>
+                <th scope="row">Fiyatlandırma</th>
+                <td>Kaçan yenileme maliyeti</td>
+                <td>Gizli teklif, yüksek lisans bedeli</td>
+                <td class="col-acentepro"><strong>Açık abonelik</strong> — <span class="mono">₺790/ay</span>'dan başlayan fiyat</td>
               </tr>
               <tr>
-                <th scope="row">Çoklu WhatsApp &amp; Atama</th>
-                <td>Tek telefon, karışan sohbetler</td>
-                <td>Desteklenir (yalnızca masaüstü istemcide)</td>
-                <td class="col-featured"><strong>Bulut oturumu</strong> — her yerden ekipçe kullanım</td>
+                <th scope="row">Yenileme Otomasyonu</th>
+                <td>Elle takvim kontrolü</td>
+                <td>Yalnızca trafik son günü sabahı</td>
+                <td class="col-acentepro"><strong>15 gün → 5 gün → Son gün</strong> tüm branşlarda kademeli</td>
               </tr>
               <tr>
-                <th scope="row">Ruhsat, Poliçe &amp; Dekont Okuma</th>
-                <td>Tamamen elle yazım</td>
-                <td>Kısmi veya ek ücretli modül</td>
-                <td class="col-featured"><strong>Tüm paketlerde yerleşik yapay zekâ OCR</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">Markalı Müşteri Portalı</th>
+                <th scope="row">Teklif &amp; Satış Araçları</th>
+                <td>Ekran görüntüsü kırpma</td>
                 <td>Yok</td>
-                <td>Üst paketlerde / özel kurulumla</td>
-                <td class="col-featured"><strong>Acentenizin logosu ve alan adıyla hazır</strong></td>
+                <td class="col-acentepro"><strong>Tek tık teklif kartı</strong>, ses özeti &amp; çapraz satış radarı</td>
               </tr>
               <tr>
                 <th scope="row">Taahhüt &amp; Deneme</th>
                 <td>—</td>
-                <td>Yıllık sözleşme ve ön kurulum ücreti</td>
-                <td class="col-featured"><strong>14 gün ücretsiz deneme, taahhütsüz iptal</strong></td>
+                <td>Yıllık sözleşme &amp; kurulum ücreti</td>
+                <td class="col-acentepro"><strong>14 gün kartsız ücretsiz deneme</strong>, taahhüt yok</td>
               </tr>
             </tbody>
           </table>
@@ -346,325 +486,390 @@
       </div>
     </section>
 
-    <!-- TRANSPARENT AFFORDABLE PRICING + ROI CALCULATOR -->
-    <section class="section section-tinted" id="fiyatlandirma">
+    <!-- 5. TRANSPARENT AFFORDABLE PRICING + ROI CALCULATOR -->
+    <section class="section" id="fiyatlandirma" data-cat-section="pricing">
       <div class="container">
-        <div class="pricing-header">
-          <div class="section-head">
-            <h2>Sürpriz teklif yok. Her ölçekte acente için erişilebilir fiyat.</h2>
-            <p>Kurulum ücreti ve gizli ek modül bedeli olmadan, acentenizin büyüklüğüne uygun paketi seçip bugün başlayın.</p>
+        <div class="pricing-top thread-anchor" data-anchor="pricing">
+          <div class="section-intro">
+            <h2>Şeffaf ve her ölçekte acente için erişilebilir fiyatlandırma</h2>
+            <p>Sürpriz kurulum ücreti veya gizli modül bedeli yok. Tüm paketlerde 14 gün kredi kartsız deneme.</p>
           </div>
 
-          <div class="billing-toggle" role="group" aria-label="Faturalandırma dönemi">
-            <button type="button" class="toggle-btn" data-billing="monthly" aria-pressed="false">Aylık</button>
-            <button type="button" class="toggle-btn is-active" data-billing="annual" aria-pressed="true">
-              Yıllık <span class="save-badge">%20 avantaj</span>
-            </button>
+          <div class="billing-switch" role="group" aria-label="Fatura dönemi">
+            <button type="button" class="bill-btn" data-billing="monthly" aria-pressed="false">Aylık</button>
+            <button type="button" class="bill-btn is-active" data-billing="annual" aria-pressed="true">Yıllık <span class="save-chip">%20 indirim</span></button>
           </div>
         </div>
 
         <div class="pricing-grid">
           <article class="plan-card">
-            <div class="plan-top">
+            <div>
               <h3>Başlangıç</h3>
-              <p>Butik acenteler ve 1–3 kişilik ekipler için eksiksiz temel operasyon.</p>
+              <p class="plan-desc">Butik acenteler ve 1–3 kişilik ekipler için hızlı dijital geçiş.</p>
               <div class="plan-price">
-                <strong class="num" data-price-annual="₺790" data-price-monthly="₺990">₺790</strong>
+                <strong class="mono" data-annual="₺790" data-monthly="₺990">₺790</strong>
                 <span>/ ay + KDV</span>
               </div>
-              <p class="plan-billing-note" data-note-annual="Yıllık faturalandırmada ayda ₺790" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık faturalandırmada ayda ₺790</p>
+              <p class="plan-note" data-note-annual="Yıllık ödemede aylık ₺790" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık ödemede aylık ₺790</p>
+              <ul class="plan-list">
+                <li>1–3 kullanıcı erişimi</li>
+                <li>1 WhatsApp hattı bulut bağlantısı</li>
+                <li>Sınırsız poliçe kaydı &amp; Excel aktarımı</li>
+                <li>Kademeli otomatik yenileme mesajları</li>
+                <li>Ruhsat QR, poliçe PDF &amp; sesli mesaj özeti</li>
+                <li>Gün sonu WhatsApp yönetici raporu</li>
+              </ul>
             </div>
-            <button class="btn btn-secondary btn-block" type="button" data-open-modal="trial" data-plan="Başlangıç">Ücretsiz denemeyi başlat</button>
-            <ul class="plan-features">
-              <li>3 kullanıcıya kadar ekip erişimi</li>
-              <li>1 WhatsApp hattı bulut bağlantısı</li>
-              <li>Sınırsız poliçe kaydı ve arama</li>
-              <li>Sabah 07.00 otomatik trafik yenileme hatırlatma</li>
-              <li>Ruhsat QR ve poliçe PDF otomatik okuma</li>
-              <li>Gün sonu WhatsApp yönetici raporu</li>
-            </ul>
+            <button class="btn btn-secondary btn-block" type="button" data-open-modal="trial" data-plan="Başlangıç">14 gün ücretsiz başla</button>
           </article>
 
           <article class="plan-card is-featured">
-            <div class="plan-ribbon">En çok tercih edilen</div>
-            <div class="plan-top">
+            <div class="plan-head-row">
               <h3>Profesyonel</h3>
-              <p>Büyüyen acenteler için çoklu hat, tahsilat mutabakatı ve müşteri portalı.</p>
+              <span class="rec-badge">Önerilen</span>
+            </div>
+            <div>
+              <p class="plan-desc">Büyüyen ekipler için çoklu hat, teklif kartı, tahsilat ve müşteri portalı.</p>
               <div class="plan-price">
-                <strong class="num" data-price-annual="₺1.490" data-price-monthly="₺1.890">₺1.490</strong>
+                <strong class="mono is-cobalt" data-annual="₺1.490" data-monthly="₺1.890">₺1.490</strong>
                 <span>/ ay + KDV</span>
               </div>
-              <p class="plan-billing-note" data-note-annual="Yıllık faturalandırmada ayda ₺1.490" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık faturalandırmada ayda ₺1.490</p>
+              <p class="plan-note" data-note-annual="Yıllık ödemede aylık ₺1.490" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık ödemede aylık ₺1.490</p>
+              <ul class="plan-list">
+                <li><strong>10 kullanıcı</strong> ve rol bazlı yetki</li>
+                <li><strong>Sınırsız WhatsApp hattı</strong> (Merkez, Kasko, Şube)</li>
+                <li>Dekont OCR, mükerrer kalkanı &amp; banka mutabakatı</li>
+                <li><strong>Tek tık karşılaştırmalı teklif kartı</strong></li>
+                <li>Çapraz satış radarı &amp; kaçan teklif takibi</li>
+                <li>Acentenizin adıyla <strong>Markalı Müşteri Portalı</strong></li>
+                <li>Cari takip, kampanya iade &amp; Excel muhasebe</li>
+              </ul>
             </div>
             <button class="btn btn-primary btn-block" type="button" data-open-modal="trial" data-plan="Profesyonel">14 gün ücretsiz başla</button>
-            <ul class="plan-features">
-              <li><strong>10 kullanıcıya</strong> kadar rol bazlı yetki</li>
-              <li><strong>Sınırsız WhatsApp hattı</strong> (Merkez, Kasko, Şube)</li>
-              <li>Dekont OCR, mükerrer uyarı ve tahsilat yaşlandırma</li>
-              <li>Banka gün sonu dökümü &amp; kart kontrol mutabakatı</li>
-              <li>Cari takip, kampanya ve kuruşuna iade hesabı</li>
-              <li>Kaçan teklifler listesi ve ortak ekip notları</li>
-              <li>Acentenizin adıyla <strong>Markalı Müşteri Portalı</strong></li>
-              <li>Aylık Excel üretim ve acente muhasebe dökümü</li>
-            </ul>
           </article>
 
           <article class="plan-card">
-            <div class="plan-top">
+            <div>
               <h3>Kurumsal</h3>
-              <p>Çok şubeli acenteler ve yüksek üretim hacmi için tam otomasyon.</p>
+              <p class="plan-desc">Çok şubeli acenteler ve yüksek hacimli üretim için tam otomasyon.</p>
               <div class="plan-price">
-                <strong class="num" data-price-annual="₺2.790" data-price-monthly="₺3.490">₺2.790</strong>
+                <strong class="mono" data-annual="₺2.790" data-monthly="₺3.490">₺2.790</strong>
                 <span>/ ay + KDV</span>
               </div>
-              <p class="plan-billing-note" data-note-annual="Yıllık faturalandırmada ayda ₺2.790" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık faturalandırmada ayda ₺2.790</p>
+              <p class="plan-note" data-note-annual="Yıllık ödemede aylık ₺2.790" data-note-monthly="Taahhütsüz aylık ödeme">Yıllık ödemede aylık ₺2.790</p>
+              <ul class="plan-list">
+                <li><strong>Sınırsız kullanıcı</strong> ve çoklu şube yönetimi</li>
+                <li>Noter satış sözleşmesi algılama &amp; iptal akışı</li>
+                <li>Acenteye özel izole veritabanı &amp; günlük yedek</li>
+                <li>Mobil saha takip uygulaması (iOS &amp; Android)</li>
+                <li>Resmi Meta WhatsApp Cloud API desteği</li>
+                <li>Öncelikli geçiş &amp; birebir eğitim desteği</li>
+              </ul>
             </div>
-            <button class="btn btn-secondary btn-block" type="button" data-open-modal="demo" data-plan="Kurumsal">Kurumsal görüşme planla</button>
-            <ul class="plan-features">
-              <li><strong>Sınırsız kullanıcı</strong> ve çoklu şube yönetimi</li>
-              <li>Noter satış sözleşmesi otomatik algılama</li>
-              <li>Desteklenen şirketlerde trafik iptal otomasyonu</li>
-              <li>Acenteye özel izole veritabanı ve günlük yedek</li>
-              <li>Mobil saha takip uygulaması (iOS &amp; Android)</li>
-              <li>Öncelikli teknik destek ve veri aktarım desteği</li>
-            </ul>
+            <button class="btn btn-secondary btn-block" type="button" data-open-modal="demo" data-plan="Kurumsal">Kurumsal demo iste</button>
           </article>
         </div>
 
-        <!-- INTERACTIVE ROI / SAVINGS ESTIMATOR -->
-        <div class="roi-panel">
-          <div class="roi-controls">
-            <h3>Acentenizde her ay ne kadar zaman kazanırsınız?</h3>
-            <p>Ekip ve aylık poliçe hacminizi seçin; manuel veri girişi ve vade takibinden elde edilecek tahmini tasarrufu görün.</p>
+        <!-- Interactive ROI Estimator -->
+        <div class="roi-card">
+          <div class="roi-left">
+            <h3>Acentenizin aylık zaman ve maliyet kazancını hesaplayın</h3>
+            <p>Poliçe adedinizi ve ekip büyüklüğünüzü kaydırarak poliçe başı gerçek yazılım maliyetini görün.</p>
 
-            <div class="slider-group">
-              <div class="slider-label">
-                <label for="roi-policies">Aylık kesilen poliçe adedi</label>
-                <output class="num" id="roi-policies-val" for="roi-policies">250 poliçe</output>
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="roi-policies">Aylık kesilen poliçe</label>
+                <output class="mono" id="roi-policies-out" for="roi-policies">280 poliçe</output>
               </div>
-              <input id="roi-policies" type="range" min="50" max="1500" step="25" value="250">
+              <input id="roi-policies" type="range" min="50" max="1500" step="10" value="280">
             </div>
 
-            <div class="slider-group">
-              <div class="slider-label">
-                <label for="roi-staff">Acente temsilci sayısı</label>
-                <output class="num" id="roi-staff-val" for="roi-staff">4 kişi</output>
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="roi-staff">Ekip sayısı</label>
+                <output class="mono" id="roi-staff-out" for="roi-staff">5 kişi</output>
               </div>
-              <input id="roi-staff" type="range" min="1" max="25" step="1" value="4">
+              <input id="roi-staff" type="range" min="1" max="25" step="1" value="5">
             </div>
           </div>
 
-          <div class="roi-results">
-            <div class="roi-stat">
-              <span>Aylık kurtarılan iş süresi</span>
-              <strong class="num" id="roi-hours">46 saat</strong>
+          <div class="roi-right">
+            <div class="roi-metric">
+              <span>Aylık kurtarılan operasyon süresi</span>
+              <strong class="mono" id="roi-hours">53 saat</strong>
             </div>
-            <div class="roi-stat">
+            <div class="roi-metric">
               <span>Önerilen paket</span>
-              <strong id="roi-recommended">Profesyonel (₺1.490/ay)</strong>
+              <strong id="roi-plan">Profesyonel (₺1.490/ay)</strong>
             </div>
-            <div class="roi-stat">
+            <div class="roi-metric">
               <span>Poliçe başı yazılım maliyeti</span>
-              <strong class="num" id="roi-per-policy">₺5,96</strong>
+              <strong class="mono is-cobalt" id="roi-unit">₺5,32</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CORPORATE SECURITY & ARCHITECTURE BAND -->
-    <section class="security-band">
-      <div class="container security-grid">
-        <div class="security-lead">
-          <h2>Kurumsal sigorta verisi için tasarlanan güvenlik mimarisi</h2>
-          <p>Müşteri portföyünüz acentenizin en değerli varlığıdır. AcentePro verilerinizi üçüncü taraflarla paylaşmaz, reklam veya model eğitimi için kullanmaz.</p>
-          <button class="btn btn-light" type="button" data-open-modal="demo">Güvenlik &amp; KVKK dökümanı iste</button>
+    <!-- 6. KVKK TRUST BAND + FAQ + WARM CAT FINAL CTA -->
+    <section class="section section-warm" id="sss" data-cat-section="cta">
+      <div class="container">
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h3>KVKK uyumlu izole veritabanı</h3>
+              <p>Her acentenin müşteri ve poliçe kayıtları ayrı şifreli veritabanında tutulur; numara görüntüleme işlemleri denetim izinde saklanır.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a4.5 4.5 0 0 0 .8-8.93A6 6 0 0 0 6.7 7.6 4 4 0 0 0 6.5 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>Kurulumsuz bulut erişimi</h3>
+              <p>Windows SmartScreen uyarısı, yerel sunucu veya uzak masaüstü olmadan Mac, Windows ve telefondan anında çalışır.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 4v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>Günlük otomatik yedek</h3>
+              <p>Tüm poliçe PDF'leri, dekontlar ve sohbet geçmişi zaman damgalı yedeklenir; ofis bilgisayarı değişse bile veri kaybolmaz.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="security-pillars">
-          <div class="pillar">
-            <h3>Acente başına izole veritabanı</h3>
-            <p>Her acentenin poliçe, müşteri ve finans kayıtları mantıksal olarak tamamen ayrılmış veritabanında şifreli tutulur.</p>
+        <!-- FAQ -->
+        <div class="faq-grid">
+          <div class="faq-lead">
+            <h2>Sık sorulan sorular</h2>
+            <p>Acentenize geçiş sürecini netleştirmek için en çok sorulan konuları özetledik.</p>
+            <button class="btn btn-secondary" type="button" data-open-modal="demo">Canlı soru sor</button>
           </div>
-          <div class="pillar">
-            <h3>Maskeli numara ve işlem kaydı</h3>
-            <p>Temsilciler yalnızca yetkili oldukları kayıtları görür. Telefon görüntüleme, aktarma ve silme işlemleri 1 yıl denetim izinde saklanır.</p>
-          </div>
-          <div class="pillar">
-            <h3>6698 sayılı KVKK uyumluluğu</h3>
-            <p>Veri sorumlusu daima acentenizdir. Müşteri ve çalışan veri silme talepleri tek tıkla yönetilir, şifreler geri döndürülemez biçimde saklanır.</p>
-          </div>
-          <div class="pillar">
-            <h3>Kesintisiz bulut ve otomatik yedek</h3>
-            <p>Ofis bilgisayarınız bozulsa dahi tüm sohbet geçmişi, poliçe arşivi ve tahsilat kayıtlarınız bulutta anlık yedekli kalır.</p>
+          <div class="faq-accordion">
+            <details open>
+              <summary>Mevcut Excel listelerimizi ve eski poliçelerimizi nasıl aktaracağız?</summary>
+              <p>İlk kurulumdaki sürükle-bırak aktarım sihirbazıyla mevcut Excel listelerinizi ve poliçe PDF'lerinizi 2 dakikada içeri alabilirsiniz. Sütunlar otomatik eşleşir, yenileme takviminiz anında dolar.</p>
+            </details>
+            <details>
+              <summary>WhatsApp hattı için telefonun sürekli açık kalması gerekir mi?</summary>
+              <p>Hayır. Hat bağlantısı hat başına bir kez karekod okutularak bulut sunucuda tutulur; bilgisayar kapansa veya temsilci değişse bile tüm ekip kendi hesabıyla yazışmaya devam eder.</p>
+            </details>
+            <details>
+              <summary>Bilgisayara program indirmemiz gerekiyor mu?</summary>
+              <p>Hayır. AcentePro %100 tarayıcı tabanlı bulut yazılımıdır. Windows, Mac, tablet veya telefondan ek kurulum gerektirmeden açılır.</p>
+            </details>
+            <details>
+              <summary>Müşterilerimiz poliçelerini görmek için uygulama indirmek zorunda mı?</summary>
+              <p>Hayır. Markalı Müşteri Portalı doğrudan telefonun tarayıcısında ve sizin acentenizin adıyla açılır. Müşteriniz araçlarını, kalan günleri görür ve PDF belgesini tek dokunuşla indirir.</p>
+            </details>
+            <details>
+              <summary>14 gün ücretsiz deneme bitince otomatik ücret çekilir mi?</summary>
+              <p>Hayır. Deneme başlatırken kredi kartı istemiyoruz. Memnun kalırsanız dilediğiniz paketi seçip devam edersiniz.</p>
+            </details>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- FAQ -->
-    <section class="section" id="sss">
-      <div class="container faq-layout">
-        <div class="faq-intro">
-          <h2>Sık sorulan sorular</h2>
-          <p>Acentenize geçiş sürecini netleştirmek için en çok merak edilen yanıtları derledik. Farklı bir sorunuz varsa uzman ekibimizle doğrudan görüşebilirsiniz.</p>
-          <button class="btn btn-secondary" type="button" data-open-modal="demo">Canlı soru sor</button>
-        </div>
+        <!-- Final Warm Sunlit CTA with Desk Cat Mascot -->
+        <div class="final-cta thread-anchor" data-anchor="cta">
+          <div class="final-cta-copy">
+            <h2>Acentenizi yarına bugünden hazırlayın</h2>
+            <p>Excel tablolarını, kişisel telefon karmaşasını ve 2027 bekleme listelerini geride bırakın. 14 gün boyunca tüm özellikleri ekibinizle ücretsiz deneyin.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
+              <button class="btn btn-secondary btn-lg" type="button" data-open-modal="demo">Canlı demo iste</button>
+            </div>
+          </div>
 
-        <div class="faq-list">
-          <details open>
-            <summary>Mevcut Excel listelerimizi ve eski poliçelerimizi nasıl aktaracağız?</summary>
-            <p>İlk kurulumda elinizdeki Excel poliçe ve müşteri listelerini tek seferde içe aktarabilir, ayrıca mevcut poliçe PDF'lerini toplu sürükleyip bırakarak 5 dakika içinde sistemi dolu hâle getirebilirsiniz. Kurumsal pakette veri aktarımı ekibimiz tarafından ücretsiz yapılır.</p>
-          </details>
-          <details>
-            <summary>WhatsApp hattımızı bağlamak için telefonun sürekli açık kalması gerekir mi?</summary>
-            <p>Hat bağlantısı bulut sunucularımızda tutulur. Hat başına yalnızca bir kez karekod okutulur; bilgisayar kapansa veya personel cihaz değiştirse de tüm ekip kendi hesabıyla yazışmaya devam eder.</p>
-          </details>
-          <details>
-            <summary>Bilgisayara program indirmemiz gerekiyor mu?</summary>
-            <p>Hayır. AcentePro tamamen tarayıcı üzerinden çalışan modern bir bulut platformudur. Windows, Mac, tablet veya telefondan güvenlik uyarısı yaşamadan güvenle açabilirsiniz.</p>
-          </details>
-          <details>
-            <summary>Müşterilerimiz poliçelerini görmek için uygulama indirmek zorunda mı?</summary>
-            <p>Hayır. Markalı Müşteri Portalı doğrudan telefonun tarayıcısında ve sizin acentenizin adıyla açılır. Müşteriniz aktif poliçelerini, araçlarının kalan sigorta günlerini görür ve PDF belgesini tek tıkla indirir.</p>
-          </details>
-          <details>
-            <summary>14 günlük ücretsiz deneme bitince otomatik kart çekimi olur mu?</summary>
-            <p>Hayır. Deneme başlatmak için kredi kartı bilgisi istemiyoruz. 14 gün boyunca kendi acente verilerinizle test edersiniz; memnun kalırsanız dilediğiniz pakete geçersiniz.</p>
-          </details>
-          <details>
-            <summary>Her çalışan tüm tahsilatları ve müşteri telefonlarını görebilir mi?</summary>
-            <p>Hayır. Personel, Muhasebe, Müdür ve Yönetici yetkileri ayrıdır. Temsilciler yalnızca atandıkları sohbetleri ve izin verilen ekranları görür; numara görüntüleme işlemleri yöneticiler için loglanır.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="cta-section">
-      <div class="container cta-box">
-        <div>
-          <h2>Acentenizde düzenli operasyona bugün geçin.</h2>
-          <p>2027'yi beklemeden, kurulum ücreti ödemeden 14 gün ücretsiz deneyin. Ekibinizle 15 dakikalık canlı tanıtım da planlayabilirsiniz.</p>
-        </div>
-        <div class="cta-actions">
-          <button class="btn btn-primary btn-lg" type="button" data-open-modal="trial">14 gün ücretsiz başla</button>
-          <button class="btn btn-secondary btn-lg" type="button" data-open-modal="demo">Canlı demo iste</button>
+          <div class="final-cat-wrap">
+            <img
+              src="assets/cat_cta.webp"
+              width="900"
+              height="900"
+              alt="Güneşli çalışma masasında dizüstü bilgisayar ve kahve yanında acente ekibini karşılayan AcentePro kedisi"
+              class="final-cat-img"
+            >
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#ust">
-          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="7" fill="#FFFFFF"/>
-            <path d="M9 22.5L14.8 9.5H17.3L23 22.5H19.9L18.7 19.6H13.3L12.1 22.5H9ZM14.2 17.2H17.8L16 12.7L14.2 17.2Z" fill="#0B1B34"/>
-            <rect x="21.5" y="7.5" width="4" height="4" rx="1" fill="#2563EB"/>
-          </svg>
-          <span class="brand-text">AcentePro</span>
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 10L6.5 4.5L10.5 7.5H13.5L17.5 4.5L19 10V15.5C19 18.5 16 20.5 12 20.5C8 20.5 5 18.5 5 15.5V10Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="13" r="1.25" fill="#FFFFFF"/>
+              <circle cx="14.5" cy="13" r="1.25" fill="#FFFFFF"/>
+              <circle cx="12" cy="16.8" r="1.35" fill="#E8B465"/>
+            </svg>
+          </span>
+          <span class="brand-name">AcentePro</span>
         </a>
-        <p>Türkiye'deki sigorta acenteleri için tasarlanmış bulut tabanlı operasyon, iletişim ve tahsilat yönetimi platformu.</p>
+        <p>Türkiye'deki sigorta acenteleri için kurulumsuz bulut operasyon, iletişim ve tahsilat platformu.</p>
       </div>
 
-      <div>
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="#moduller">Müşteri Sohbetleri</a></li>
-          <li><a href="#moduller">Otomatik Yenilemeler</a></li>
-          <li><a href="#moduller">Belge &amp; Dekont Okuma</a></li>
-          <li><a href="#moduller">Tahsilat &amp; Cari Takip</a></li>
-          <li><a href="#moduller">Markalı Müşteri Portalı</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Kurumsal</h4>
-        <ul>
-          <li><a href="#gun-akisi">İş Akışı</a></li>
-          <li><a href="#karsilastirma">Karşılaştırma</a></li>
-          <li><a href="#fiyatlandirma">Fiyatlandırma</a></li>
-          <li><a href="#sss">Sık Sorulan Sorular</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>İletişim</h4>
-        <ul>
-          <li><button class="footer-link-btn" type="button" data-open-modal="demo">Canlı Demo Talebi</button></li>
-          <li><button class="footer-link-btn" type="button" data-open-modal="trial">14 Gün Ücretsiz Deneme</button></li>
-          <li><span>destek@acentepro.com.tr</span></li>
-          <li><span>İstanbul &amp; Ankara, Türkiye</span></li>
-        </ul>
+      <div class="footer-links">
+        <a href="#gun-akisi">Acentede Bir Gün</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#karsilastirma">Karşılaştırma</a>
+        <a href="#fiyatlandirma">Fiyatlandırma</a>
+        <a href="#sss">KVKK &amp; SSS</a>
       </div>
     </div>
-
-    <div class="container footer-bottom">
-      <p>© 2026 AcentePro Teknoloji A.Ş. Tüm hakları saklıdır.</p>
-      <p class="footer-legal">Sitedeki müşteri adları, plakalar, poliçeler ve tutarlar örnek gösterim amaçlıdır. WhatsApp, WhatsApp LLC'nin tescilli markasıdır; AcentePro bağımsız bir yazılım platformudur.</p>
+    <div class="container footer-legal">
+      <span>© 2026 AcentePro Teknoloji A.Ş.</span>
+      <span>Sitedeki kişi adları, plakalar, poliçeler ve tutarlar örnek gösterim amaçlıdır. WhatsApp, WhatsApp LLC'nin tescilli markasıdır; AcentePro bağımsız bir platformdur.</span>
     </div>
   </footer>
 
-  <!-- MODAL: TRIAL / DEMO -->
+  <!-- FLOATING LIVING ARTICULATED CAT COMPANION ("Pati" — follows cursor eyes, swishes tail, blinks, twitches ears, reacts to scroll!) -->
+  <div class="pati-companion" id="pati-companion">
+    <div class="pati-bubble" id="pati-bubble" role="status" aria-live="polite">
+      <span id="pati-bubble-text">07.00 yenilemeleri hazır!</span>
+    </div>
+    <button class="pati-trigger" id="pati-trigger" type="button" aria-label="Pati maskot asistanı — canlı panele git veya etkileşime geç">
+      <svg class="pati-svg" viewBox="0 0 110 110" width="76" height="76" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="furBody" cx="42%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#A7AEBC"/>
+            <stop offset="58%" stop-color="#7F8796"/>
+            <stop offset="100%" stop-color="#5E6573"/>
+          </radialGradient>
+          <radialGradient id="furHead" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#B5BCC9"/>
+            <stop offset="65%" stop-color="#858D9D"/>
+            <stop offset="100%" stop-color="#656C7A"/>
+          </radialGradient>
+          <linearGradient id="brassTag" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F7D99C"/>
+            <stop offset="55%" stop-color="#C99242"/>
+            <stop offset="100%" stop-color="#8B5A1B"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Animated Swishing Tail -->
+        <g class="pati-tail">
+          <path d="M78 86 C 97 84, 102 66, 92 56" stroke="#6E7685" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M78 86 C 95 84, 100 67, 92 57" stroke="#979FAE" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+        </g>
+
+        <!-- Breathing Body -->
+        <g class="pati-body">
+          <ellipse cx="55" cy="82" rx="26" ry="20" fill="url(#furBody)"/>
+          <!-- Soft front paws -->
+          <ellipse cx="44" cy="96" rx="8.5" ry="5.5" fill="#9AA2B0"/>
+          <ellipse cx="66" cy="96" rx="8.5" ry="5.5" fill="#9AA2B0"/>
+          <!-- Collar + Brass Tag -->
+          <path d="M37 68 Q55 75 73 68" stroke="#6B3500" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <circle class="pati-bell" cx="55" cy="75" r="4.8" fill="url(#brassTag)" stroke="#6B3500" stroke-width="0.8"/>
+        </g>
+
+        <!-- Head + Independent Ear Twitches + Cursor-Tracking Eyes -->
+        <g class="pati-head">
+          <g class="pati-ear-l">
+            <path d="M31 44 L29 20 L47 32 Z" fill="#7D8594" stroke="#636A78" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M33 40 L32 25 L43 33 Z" fill="#A69EA3" opacity="0.55"/>
+          </g>
+          <g class="pati-ear-r">
+            <path d="M79 44 L81 20 L63 32 Z" fill="#7D8594" stroke="#636A78" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M77 40 L78 25 L67 33 Z" fill="#A69EA3" opacity="0.55"/>
+          </g>
+          <!-- Round British Shorthair Face -->
+          <ellipse cx="55" cy="49" rx="26" ry="22" fill="url(#furHead)"/>
+
+          <!-- Eyes Group (blinks + pupils track mouse) -->
+          <g class="pati-eyes">
+            <ellipse cx="44.5" cy="48" rx="5.2" ry="5.2" fill="#E8B968"/>
+            <ellipse cx="65.5" cy="48" rx="5.2" ry="5.2" fill="#E8B968"/>
+            <g class="pati-pupils" id="pati-pupils">
+              <circle cx="44.5" cy="48" r="2.7" fill="#181B23"/>
+              <circle cx="65.5" cy="48" r="2.7" fill="#181B23"/>
+              <circle cx="45.8" cy="46.6" r="1.05" fill="#FFFFFF"/>
+              <circle cx="66.8" cy="46.6" r="1.05" fill="#FFFFFF"/>
+            </g>
+            <!-- Blinking Eyelids -->
+            <rect class="pati-lid" x="38" y="42" width="13" height="12" rx="6" fill="#8B93A3"/>
+            <rect class="pati-lid" x="59" y="42" width="13" height="12" rx="6" fill="#8B93A3"/>
+          </g>
+
+          <!-- Cute Nose & Smile -->
+          <path d="M52.5 54.5 Q55 53 57.5 54.5 L55 57 Z" fill="#3B3F4A"/>
+          <path d="M50 59 Q52.5 61.5 55 58.8 Q57.5 61.5 60 59" stroke="#3B3F4A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+          <!-- Fine Whiskers -->
+          <g stroke="#E6E2D8" stroke-width="1.1" stroke-linecap="round" opacity="0.85">
+            <line x1="24" y1="52" x2="36" y2="54"/>
+            <line x1="23" y1="57" x2="36" y2="57"/>
+            <line x1="86" y1="52" x2="74" y2="54"/>
+            <line x1="87" y1="57" x2="74" y2="57"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- TRIAL / DEMO MODAL -->
   <div class="modal-backdrop" id="lead-modal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header">
+      <div class="modal-head">
         <div>
           <h3 id="modal-title">14 gün ücretsiz denemeyi başlatın</h3>
-          <p id="modal-subtitle">Kredi kartı gerekmez. Acente hesabınız 5 dakika içinde aktif edilir.</p>
+          <p id="modal-subtitle">Kredi kartı gerekmez. Acente hesabınız 5 dakika içinde açılır.</p>
         </div>
         <button class="modal-close" type="button" aria-label="Pencereyi kapat" data-close-modal>&times;</button>
       </div>
 
       <form id="lead-form" novalidate>
-        <input type="hidden" id="lead-type" name="type" value="trial">
+        <input type="hidden" id="lead-type" value="trial">
         <div class="form-grid">
           <div class="field">
             <label for="f-name">Ad Soyad</label>
-            <input id="f-name" name="name" type="text" required placeholder="Örn. Mehmet Kaya" autocomplete="name">
+            <input id="f-name" type="text" required placeholder="Örn. Mehmet Kaya" autocomplete="name">
           </div>
           <div class="field">
-            <label for="f-agency">Sigorta Acentesi Adı</label>
-            <input id="f-agency" name="agency" type="text" required placeholder="Örn. Kaya Sigorta Aracılık">
+            <label for="f-agency">Acente Adı</label>
+            <input id="f-agency" type="text" required placeholder="Örn. Kaya Sigorta">
           </div>
           <div class="field">
-            <label for="f-phone">Telefon Numarası</label>
-            <input id="f-phone" name="phone" type="tel" required placeholder="05XX XXX XX XX" autocomplete="tel">
+            <label for="f-phone">Telefon</label>
+            <input id="f-phone" type="tel" required placeholder="05XX XXX XX XX" autocomplete="tel">
           </div>
           <div class="field">
-            <label for="f-plan">İlgilendiğiniz Paket</label>
-            <select id="f-plan" name="plan">
+            <label for="f-plan">Paket</label>
+            <select id="f-plan">
               <option value="Başlangıç">Başlangıç (₺790 / ay)</option>
               <option value="Profesyonel" selected>Profesyonel (₺1.490 / ay)</option>
-              <option value="Kurumsal">Kurumsal &amp; Çoklu Şube (₺2.790 / ay)</option>
-            </select>
-          </div>
-          <div class="field field-full">
-            <label for="f-team">Ekip büyüklüğü</label>
-            <select id="f-team" name="team">
-              <option value="1-3">1 – 3 kişi</option>
-              <option value="4-10" selected>4 – 10 kişi</option>
-              <option value="11+">11+ kişi / Çoklu şube</option>
+              <option value="Kurumsal">Kurumsal (₺2.790 / ay)</option>
             </select>
           </div>
         </div>
         <p class="form-error" id="form-error" role="alert" hidden></p>
-        <div class="modal-footer">
-          <button class="btn btn-primary btn-block btn-lg" type="submit" id="modal-submit-btn">Ücretsiz hesabımı oluştur</button>
-          <p class="form-note">Bilgileriniz KVKK kapsamında yalnızca acente kurulum ve tanıtım iletişimi için kullanılır.</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="modal-submit">Ücretsiz hesabımı oluştur</button>
+          <p class="form-note">Bilgileriniz KVKK kapsamında yalnızca kurulum ve tanıtım için kullanılır.</p>
         </div>
       </form>
 
       <div class="modal-success" id="modal-success" hidden>
-        <div class="success-icon" aria-hidden="true">✓</div>
+        <div class="success-badge" aria-hidden="true">✓</div>
         <h4>Talebiniz alındı</h4>
-        <p id="success-message"></p>
-        <button class="btn btn-primary" type="button" data-close-modal>Panele dön</button>
+        <p id="success-msg"></p>
+        <button class="btn btn-primary" type="button" data-close-modal>Siteye dön</button>
       </div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>
 </body>
